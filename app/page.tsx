@@ -180,7 +180,8 @@ export default function Home() {
         background: "rgba(14,14,16,0.9)", backdropFilter: "blur(16px)",
         border: "0.5px solid var(--border)", borderRadius: "40px",
         padding: "6px 16px", display: "flex", gap: "2px", zIndex: 100,
-        boxShadow: "0 4px 32px rgba(0,0,0,0.5)"
+        boxShadow: "0 4px 32px rgba(0,0,0,0.5)",
+        maxWidth: "calc(100vw - 24px)", overflowX: "auto", scrollbarWidth: "none"
       }}>
         {navItems.map(n => (
           <button key={n.id} onClick={() => scrollTo(n.id)} style={{
@@ -202,13 +203,23 @@ export default function Home() {
           <span style={{ fontSize: "11px", color: "var(--text-muted)", letterSpacing: "0.12em", textTransform: "uppercase" }}>Informatics Student · Indonesia</span>
         </div>
 
-        <h1 className={`serif ${loaded ? "animate-fade-up delay-2" : ""}`} style={{
-          fontSize: "clamp(2.8rem, 9vw, 5.5rem)", fontWeight: 400,
-          lineHeight: 1.05, marginBottom: "4px", color: "var(--text)"
-        }}>
-          Athif<br />
-          <span style={{ color: "var(--accent)", fontStyle: "italic" }}>Khairullah.</span>
-        </h1>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "24px", flexWrap: "wrap-reverse", position: "relative", zIndex: 1 }}>
+          <h1 className={`serif ${loaded ? "animate-fade-up delay-2" : ""}`} style={{
+            fontSize: "clamp(2.8rem, 9vw, 5.5rem)", fontWeight: 400,
+            lineHeight: 1.05, marginBottom: "4px", color: "var(--text)",
+            flex: "1 1 280px"
+          }}>
+            Athif<br />
+            <span style={{ color: "var(--accent)", fontStyle: "italic" }}>Khairullah.</span>
+          </h1>
+          <div className={loaded ? "animate-fade-up delay-3" : ""} style={{
+            position: "relative", width: "clamp(150px, 32vw, 210px)", aspectRatio: "4 / 5", flexShrink: 0,
+            borderRadius: "24px", overflow: "hidden", border: "0.5px solid var(--border-hover)",
+            boxShadow: "0 20px 60px rgba(0,0,0,0.5), 0 0 0 6px rgba(212,168,67,0.06)"
+          }}>
+            <Image src="/foto-athif.jpg" alt="Foto Athif Khairullah" fill priority sizes="210px" style={{ objectFit: "cover", objectPosition: "80% 30%" }} />
+          </div>
+        </div>
 
         <p className={loaded ? "animate-fade-up delay-3" : ""} style={{
           fontSize: "16px", color: "var(--text-muted)", margin: "20px 0 12px",
@@ -264,13 +275,20 @@ export default function Home() {
             </div>
           ))}
         </div>
-        <div className="card" style={{ padding: "28px 30px" }}>
+        <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
+        <div className="card" style={{ position: "relative", flex: "1 1 200px", minHeight: "300px", overflow: "hidden", padding: 0 }}>
+          <Image src="/foto-about.jpg" alt="Athif melompat di taman" fill sizes="(max-width: 600px) 100vw, 260px" style={{ objectFit: "cover", objectPosition: "45% 62%" }} />
+          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(12,12,14,0.85), transparent 45%)" }} />
+          <div className="serif" style={{ position: "absolute", left: "18px", bottom: "14px", fontSize: "20px", fontStyle: "italic", color: "var(--text)" }}>&ldquo;Coba aja dulu.&rdquo;</div>
+        </div>
+        <div className="card" style={{ padding: "28px 30px", flex: "2 1 320px" }}>
           <p style={{ fontSize: "14px", color: "var(--text-muted)", lineHeight: 1.85, marginBottom: "14px" }}>
             Saya mahasiswa Informatika dengan minat besar pada <span style={{ color: "var(--text)" }}>teknologi, AI, bisnis, dan branding</span>. Perjalanan hidup saya cukup beragam — dari bermain layangan di SD, pengalaman mondok yang membentuk kemandirian, belajar desain di DKV SMK, hingga sekarang di dunia Informatika.
           </p>
           <p style={{ fontSize: "14px", color: "var(--text-muted)", lineHeight: 1.85 }}>
             Saya percaya proses belajar dan pengalaman hidup membentuk cara berpikir seseorang. Dengan mindset <em style={{ color: "var(--accent)" }}>"coba aja dulu"</em>, saya terus mengeksplorasi hal baru dan belajar dari setiap langkah.
           </p>
+        </div>
         </div>
       </section>
 
