@@ -70,6 +70,7 @@ type Project = {
   status: string;
   role?: string;
   link?: { label: string; href: string };
+  images?: { src: string; alt: string }[];
 };
 
 const statusStyle: Record<string, { bg: string; fg: string; border: string }> = {
@@ -91,6 +92,13 @@ const projects: Project[] = [
     desc: "Platform pencarian dan perbandingan supplier bahan baku untuk UMKM. Alurnya: cari → bandingkan (maks. 3) → estimasi biaya + ongkir → kirim permintaan penawaran (RFQ) → pantau status. Dilengkapi 30 unit test.",
     tags: ["Next.js", "TypeScript", "Prisma", "SQLite"], color: "#a78bfa",
     link: { label: "GitHub", href: "https://github.com/athifk0712/Rpl-app" },
+    images: [
+      { src: "/supplierhub/01-beranda.png", alt: "Beranda SupplierHub" },
+      { src: "/supplierhub/03-cari-filter.png", alt: "Cari dan filter supplier" },
+      { src: "/supplierhub/04-detail-supplier.png", alt: "Detail supplier" },
+      { src: "/supplierhub/06-bandingkan-3-supplier.png", alt: "Bandingkan 3 supplier" },
+      { src: "/supplierhub/07-permintaan-rfq.png", alt: "Permintaan penawaran (RFQ)" },
+    ],
   },
   {
     icon: Swords, title: "Real Leveling System", status: "On Hold",
@@ -450,6 +458,15 @@ export default function Home() {
                   {p.role && <span style={{ fontSize: "11px", color: "var(--text-muted)" }}>· {p.role}</span>}
                 </div>
                 <p style={{ fontSize: "13px", color: "var(--text-muted)", marginBottom: "10px", lineHeight: 1.65 }}>{p.desc}</p>
+                {p.images && (
+                  <div style={{ display: "flex", gap: "10px", overflowX: "auto", paddingBottom: "6px", marginBottom: "12px", scrollSnapType: "x mandatory" }}>
+                    {p.images.map(s => (
+                      <a key={s.src} href={s.src} target="_blank" rel="noopener noreferrer" style={{ flexShrink: 0, scrollSnapAlign: "start" }}>
+                        <Image src={s.src} alt={s.alt} width={1440} height={900} sizes="280px" style={{ width: "280px", height: "auto", display: "block", borderRadius: "10px", border: "0.5px solid var(--border-hover)" }} />
+                      </a>
+                    ))}
+                  </div>
+                )}
                 <div style={{ display: "flex", gap: "6px", flexWrap: "wrap", alignItems: "center" }}>
                   {p.tags.map(t => <span key={t} className="tag">{t}</span>)}
                   {p.link && (
